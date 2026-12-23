@@ -39,11 +39,15 @@ jobs:
 
       - name: Export Windows
         working-directory: godot_client
-        run: ../Godot_v4.3-stable_linux.x86_64 --headless --path . --export-release "Windows Desktop" ../dist/chainbound-windows.exe
+        run: |
+          mkdir -p ../dist
+          ../Godot_v4.3-stable_linux.x86_64 --headless --path . --export-release "Windows Desktop" ../dist/chainbound-windows.exe
 
       - name: Export Web
         working-directory: godot_client
-        run: ../Godot_v4.3-stable_linux.x86_64 --headless --path . --export-release "Web" ../dist/chainbound-web/index.html
+        run: |
+          mkdir -p ../dist/chainbound-web
+          ../Godot_v4.3-stable_linux.x86_64 --headless --path . --export-release "Web" ../dist/chainbound-web/index.html
 
       - name: Package Web
         run: |
