@@ -8,6 +8,12 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
   export:
@@ -71,3 +77,19 @@ jobs:
           files: |
             dist/chainbound-windows.zip
             dist/chainbound-web.zip
+
+      - name: Upload Web for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/chainbound-web
+
+  deploy-pages:
+    needs: export
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Web build
+        id: deployment
+        uses: actions/deploy-pages@v4
